@@ -1,11 +1,14 @@
 using API.Data;
 using API.Entity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+
 namespace API.Controllers
 {
+    
     [Route("api/[controller]")] //This class is decorated with Route and ApiController attributes [controller] is a rote token
     [ApiController]//if u register a service in program.cs u can inject(dependency injection) in any class within the projeect
     public class MemberController(AppDbContext context) : ControllerBase
@@ -20,8 +23,9 @@ namespace API.Controllers
          //When the task is finised , OS or runtime schedule a callback/continuation on some thread and resume
          //the opertaion/execution/.
 
+        [Authorize] //If it did n't recieve the autenticated request and it return 401 unauthorized
         [HttpGet("{id}")] //route token - the id value is part of the url token
-        public async  Task<ActionResult<AppUser>> GetMembersById(string id)
+        public async Task<ActionResult<AppUser>> GetMembersById(string id)
         {
             var member = await context.Users.FindAsync(id);
             if (member == null) return NotFound();
